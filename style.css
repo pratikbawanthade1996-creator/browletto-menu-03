@@ -352,6 +352,96 @@ footer{
 
 }
 
+.install-button{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    z-index:1000;
+
+    padding:13px 18px;
+
+    border:1px solid var(--orange);
+
+    border-radius:50px;
+
+    background:var(--orange);
+
+    color:var(--bg);
+
+    box-shadow:0 6px 22px rgba(20,8,0,.55);
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+.install-button[hidden]{
+
+    display:none;
+
+}
+
+.install-popup{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:82px;
+
+    z-index:1001;
+
+    width:min(330px,calc(100% - 40px));
+
+    padding:16px 42px 16px 16px;
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    background:var(--card);
+
+    color:var(--light);
+
+    box-shadow:0 6px 22px rgba(20,8,0,.55);
+
+    font-size:14px;
+
+}
+
+.install-popup[hidden]{
+
+    display:none;
+
+}
+
+.install-popup button{
+
+    position:absolute;
+
+    top:8px;
+
+    right:9px;
+
+    border:0;
+
+    background:transparent;
+
+    color:var(--orange);
+
+    font-size:24px;
+
+    cursor:pointer;
+
+}
+
 /* ======================================
             MOBILE
 ====================================== */

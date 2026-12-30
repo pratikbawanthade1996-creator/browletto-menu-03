@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Browletto – Smart QR Menu</title>
+  <meta name="theme-color" content="#3D1F00">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -467,6 +470,12 @@
 <footer>#Made with love ❤️ #spreading happiness across India</footer>
 <div class="footer-note">100% Veg<br>Images are for representation only.</div>
 
+<button type="button" class="install-button" id="install-button">Save Menu to Phone</button>
+<div class="install-popup" id="install-popup" role="status" aria-live="polite" hidden>
+  <p id="install-popup-message"></p>
+  <button type="button" id="install-popup-close" aria-label="Close">×</button>
+</div>
+
 <script>
   const tabs = document.querySelector('.tabs');
   const tabLinks = Array.from(tabs.querySelectorAll('a'));
@@ -495,6 +504,64 @@
   });
 
   sections.forEach(section => observer.observe(section));
+
+  const installButton = document.getElementById('install-button');
+  const installPopup = document.getElementById('install-popup');
+  const installPopupMessage = document.getElementById('install-popup-message');
+  const installPopupClose = document.getElementById('install-popup-close');
+  let deferredInstallPrompt = null;
+
+  function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.navigator.standalone === true;
+  }
+
+  function showInstallPopup(message) {
+    installPopupMessage.textContent = message;
+    installPopup.hidden = false;
+  }
+
+  if (isStandalone()) {
+    installButton.hidden = true;
+  }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+
+  installButton.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      return;
+    }
+
+    const isIPhone = /iPhone|iPad|iPod/i.test(window.navigator.userAgent);
+    if (isIPhone) {
+      showInstallPopup('Safari mein kholein, Share dabayein, phir Add to Home Screen');
+      return;
+    }
+
+    showInstallPopup('Chrome mein kholein, menu (⋮) se Add to Home screen chunein');
+  });
+
+  installPopupClose.addEventListener('click', () => {
+    installPopup.hidden = true;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installButton.hidden = true;
+    installPopup.hidden = true;
+    deferredInstallPrompt = null;
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .catch(error => console.error('Service worker registration failed:', error));
+  }
 </script>
 
 </body>
